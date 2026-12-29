@@ -28,7 +28,7 @@ setup_tt() {
   export SESSION_DRIVER=database CACHE_STORE=database QUEUE_CONNECTION=sync
   export DB_CONNECTION=sqlite DB_DATABASE="$TT/taskman.sqlite"
   export LARAVEL_STORAGE_PATH="$TT/admin-storage"
-  export APP_URL="${RENDER_EXTERNAL_URL:-http://localhost:$PUBLIC_PORT}"
+  export APP_URL="${SITE_URL:-${RENDER_EXTERNAL_URL:-http://localhost:$PUBLIC_PORT}}"
 
   mkdir -p "$LARAVEL_STORAGE_PATH"/{app/public,app/private,logs} \
     "$LARAVEL_STORAGE_PATH"/framework/{cache/data,sessions,views} "$TT/bot-storage" &&

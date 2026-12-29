@@ -1,14 +1,18 @@
-# The clan webapp as one server:
+# The clan webapp as one server. nginx.conf in apps/taskman-tactics says what lives at which address.
+#   apps/memebeams-dev    clan website, and the battleship site from the osrs-battleship repository
 #   apps/ri               bounty bot and battleship API (Node)
 #   apps/taskman-tactics  Taskman Tactics admin site and Discord bot (PHP), off unless TT_ENABLED=true
 ARG TT_ADMIN_REF=3e3aed2b25115f61dc425370e082f1b4a95e41b0
 ARG TT_SHERLOCK_REF=d02eacd5ab2b7075fbb39c211f13a6897994c2ea
+ARG TT_MAP_REF=b2a1ac71cb88412e7f81e2ba72c28f13f2e4ec8a
+ARG BATTLESHIP_REF=d2e881add762f08b7d68aed5ee5065174b346692
 
 FROM node:22-bookworm-slim AS clan
 WORKDIR /app/clan
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
+RUN NX_DAEMON=false npx nx build memebeams-dev --base-href=/
 RUN NX_DAEMON=false npx nx build ri && npm prune --omit=dev --no-audit --no-fund
 
 FROM ubuntu:26.04 AS base
@@ -31,8 +35,40 @@ RUN set -eu; \
       git -C "/app/$1" checkout -q FETCH_HEAD; \
       rm -rf "/app/$1/.git"; \
     done
+# The admin site normally owns "/". Move it to /tt-admin so the clan website can have it.
+RUN sed -i "s#->path('')#->path('tt-admin')#" /app/admin/app/Providers/Filament/AdminPanelProvider.php \
+    && grep -q "path('tt-admin')" /app/admin/app/Providers/Filament/AdminPanelProvider.php \
+    && sed -i "s#redirectUsersTo('/')#redirectUsersTo('/tt-admin')#" /app/admin/bootstrap/app.php \
+    && grep -q "redirectUsersTo('/tt-admin')" /app/admin/bootstrap/app.php
 RUN cd /app/admin && composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
 RUN cd /app/sherlock && composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+
+FROM base AS site-source
+ARG TT_MAP_REF
+ARG BATTLESHIP_REF
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git
+COPY apps/taskman-tactics/one-address.sh /tmp/
+RUN set -eu; \
+    for trio in "battleship Memebeams/osrs-battleship $BATTLESHIP_REF" "map taskman-tactics/tt-map $TT_MAP_REF"; do \
+      set -- $trio; \
+      git init -q "/app/$1"; \
+      git -C "/app/$1" fetch -q --depth 1 "https://github.com/$2" "$3"; \
+      git -C "/app/$1" checkout -q FETCH_HEAD; \
+      rm -rf "/app/$1/.git"; \
+    done; \
+    bash /tmp/one-address.sh /app/battleship /app/map
+
+FROM node:22-bookworm-slim AS battleship-site
+COPY --from=site-source /app/battleship /app/battleship
+WORKDIR /app/battleship
+RUN npm ci --no-audit --no-fund
+RUN NX_DAEMON=false npx nx build osrs-battleship --configuration=production --base-href=/battleship/
+
+FROM node:22-bookworm-slim AS map-site
+COPY --from=site-source /app/map /app/map
+WORKDIR /app/map
+RUN npm install -g bun@1.4.3 && bun install --frozen-lockfile
+RUN npx ng build --base-href=/map/ && bun scripts/minify-territories-geojson.mjs
 
 FROM node:23-bookworm-slim AS tt-assets
 COPY --from=tt-source /app/admin /app/admin
@@ -43,6 +79,9 @@ FROM base
 COPY --from=clan /usr/local/bin/node /usr/local/bin/node
 COPY --from=clan /app/clan/node_modules /app/clan/node_modules
 COPY --from=clan /app/clan/dist/apps/ri /app/clan/dist/apps/ri
+COPY --from=clan /app/clan/dist/apps/memebeams-dev/browser /app/sites/clan
+COPY --from=battleship-site /app/battleship/dist/osrs-battleship/browser /app/sites/battleship
+COPY --from=map-site /app/map/dist/tt-map/browser /app/sites/map
 COPY --from=tt-source /app/admin /app/admin
 COPY --from=tt-source /app/sherlock /app/sherlock
 COPY --from=tt-assets /app/admin/public/build /app/admin/public/build
