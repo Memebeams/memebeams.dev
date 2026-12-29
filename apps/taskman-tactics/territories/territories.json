@@ -1,0 +1,2504 @@
+{
+ "rename_regions": {
+  "Wilderness": "The Wilderness",
+  "Kharidian Desert": "Kharid",
+  "Asgarnia": "Asgarnia & Misthalin"
+ },
+ "remove_regions_if_empty": [
+  "Misthalin"
+ ],
+ "discord_sections": {},
+ "fix_rolls": [
+  [
+   "barrows",
+   "Karils Weapon",
+   "1d10, 1d6",
+   "1d10+1d3"
+  ],
+  [
+   "vampyrium-darkmeyer",
+   "Blood Shard",
+   "1d8, 1d8",
+   "1d8"
+  ]
+ ],
+ "regions": [
+  "The Wilderness",
+  "Asgarnia & Misthalin",
+  "Morytania",
+  "Kharid",
+  "The Northern Lands",
+  "The Western Provinces",
+  "The Islands of Gielinor",
+  "Kourend & Kebos",
+  "Varlamore",
+  "Neutral Territories",
+  "Altar of Zaros"
+ ],
+ "territories": {
+  "annakarl": {
+   "name": "Annakarl",
+   "region": "The Wilderness",
+   "neutral": false,
+   "starting_team": 2,
+   "base": 6,
+   "max": 9
+  },
+  "bleakwater": {
+   "name": "Bleakwater",
+   "region": "The Wilderness",
+   "neutral": false,
+   "starting_team": 2,
+   "base": 6,
+   "max": 9
+  },
+  "carrallanger": {
+   "name": "Carrallanger",
+   "region": "The Wilderness",
+   "neutral": false,
+   "starting_team": 2,
+   "base": 6,
+   "max": 9
+  },
+  "dareeyak": {
+   "name": "Dareeyak",
+   "region": "The Wilderness",
+   "neutral": false,
+   "starting_team": 2,
+   "base": 6,
+   "max": 9
+  },
+  "old-ghorrock": {
+   "name": "Old Ghorrock",
+   "region": "The Wilderness",
+   "neutral": false,
+   "starting_team": 3,
+   "base": 6,
+   "max": 9
+  },
+  "asgarnia-major": {
+   "name": "Asgarnia Major",
+   "region": "Asgarnia & Misthalin",
+   "neutral": false,
+   "starting_team": 1,
+   "base": 9,
+   "max": 13
+  },
+  "fossil-island": {
+   "name": "Fossil Island",
+   "region": "Asgarnia & Misthalin",
+   "neutral": false,
+   "starting_team": 3,
+   "base": 5,
+   "max": 7,
+   "activities": {
+    "Rune Dragons": {
+     "kph": 100.0,
+     "notes": null,
+     "tasks": {
+      "Dragon Limbs": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 800.0,
+       "roll": "2d4",
+       "mg": false,
+       "notes": null
+      },
+      "Dragon Metal Lump": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 5000.0,
+       "roll": "16d2-16",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Adamant Dragon": {
+     "kph": 120.0,
+     "notes": null,
+     "tasks": {
+      "Dragon Limbs": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 1000.0,
+       "roll": "2d4",
+       "mg": false,
+       "notes": null
+      },
+      "Dragon Metal Slice": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 5000.0,
+       "roll": "16d2-16",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Living Wyverns (non-ancient)": {
+     "kph": 120.0,
+     "notes": null,
+     "tasks": {
+      "Granite Longsword": {
+       "table": "main",
+       "num": 1,
+       "den": 512.0,
+       "roll": "1d4",
+       "mg": false,
+       "notes": null
+      },
+      "Granite Boots": {
+       "table": "main",
+       "num": 1,
+       "den": 2560.0,
+       "roll": "1d6+1",
+       "mg": false,
+       "notes": null
+      },
+      "Wyvern Visage": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 12000.0,
+       "roll": "1d100",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Ancient Wyverns": {
+     "kph": 100.0,
+     "notes": null,
+     "tasks": {
+      "Granite Longsword": {
+       "table": "main",
+       "num": 1,
+       "den": 600.0,
+       "roll": "1d4",
+       "mg": false,
+       "notes": null
+      },
+      "Granite Boots": {
+       "table": "main",
+       "num": 1,
+       "den": 600.0,
+       "roll": "1d6+1",
+       "mg": false,
+       "notes": null
+      },
+      "Wyvern Visage": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 10000.0,
+       "roll": "1d100",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Volcanic Mine": {
+     "kph": 4.0,
+     "notes": null,
+     "tasks": {
+      "Broken Dragon Pickaxe": {
+       "table": "main",
+       "num": 1,
+       "den": 100.0,
+       "roll": "2d10+1",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Deranged Archaeologist": {
+     "kph": 95.0,
+     "notes": null,
+     "tasks": {
+      "Steel Ring": {
+       "table": "main",
+       "num": 1,
+       "den": 43.67,
+       "roll": "1d3-2",
+       "mg": true,
+       "notes": null
+      }
+     }
+    }
+   }
+  },
+  "lassar": {
+   "name": "Lassar",
+   "region": "Asgarnia & Misthalin",
+   "neutral": false,
+   "starting_team": 1,
+   "base": 8,
+   "max": 12
+  },
+  "paddewwa": {
+   "name": "Paddewwa",
+   "region": "Asgarnia & Misthalin",
+   "neutral": false,
+   "starting_team": 2,
+   "base": 6,
+   "max": 9
+  },
+  "barrows": {
+   "name": "Barrows",
+   "region": "Morytania",
+   "neutral": false,
+   "starting_team": 2,
+   "base": 9,
+   "max": 13
+  },
+  "gravewater": {
+   "name": "Gravewater",
+   "region": "Morytania",
+   "neutral": false,
+   "starting_team": 3,
+   "base": 6,
+   "max": 9
+  },
+  "kharyrll": {
+   "name": "Kharyrll",
+   "region": "Morytania",
+   "neutral": false,
+   "starting_team": 2,
+   "base": 6,
+   "max": 9
+  },
+  "vampyrium-darkmeyer": {
+   "name": "Vampyrium & Darkmeyer",
+   "region": "Morytania",
+   "neutral": false,
+   "starting_team": 2,
+   "base": 5,
+   "max": 7
+  },
+  "ver-sinhaza": {
+   "name": "Ver Sinhaza",
+   "region": "Morytania",
+   "neutral": false,
+   "starting_team": 2,
+   "base": 12,
+   "max": 18
+  },
+  "jaltevas-pyramid": {
+   "name": "Jaltevas Pyramid",
+   "region": "Kharid",
+   "neutral": false,
+   "starting_team": 3,
+   "base": 12,
+   "max": 18
+  },
+  "kharidian-desert": {
+   "name": "Kharidian Desert",
+   "region": "Kharid",
+   "neutral": false,
+   "starting_team": 4,
+   "base": 7,
+   "max": 10
+  },
+  "the-abyss": {
+   "name": "The Abyss",
+   "region": "Kharid",
+   "neutral": false,
+   "starting_team": 4,
+   "base": 7,
+   "max": 10
+  },
+  "fremennik-region": {
+   "name": "Fremennik Region",
+   "region": "The Northern Lands",
+   "neutral": false,
+   "starting_team": 4,
+   "base": 7,
+   "max": 10,
+   "activities": {
+    "Basilisk Knights": {
+     "kph": 100.0,
+     "notes": null,
+     "tasks": {
+      "Basilisk's Jaw": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 1000.0,
+       "roll": "1d6+2",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Vorkath": {
+     "kph": 34.0,
+     "notes": null,
+     "tasks": {
+      "Vorkath's Head": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 50.0,
+       "roll": "1d2",
+       "mg": false,
+       "notes": null
+      },
+      "Dragonbone Necklace": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 1000.0,
+       "roll": "2d8+2",
+       "mg": false,
+       "notes": null
+      },
+      "Skeletal Visage": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 5000.0,
+       "roll": "2d8+2",
+       "mg": false,
+       "notes": null
+      },
+      "Draconic Visage": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 5000.0,
+       "roll": "2d8+2",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Dagannoth Kings": {
+     "kph": 27.0,
+     "notes": null,
+     "tasks": {
+      "Archers Ring": {
+       "table": "main",
+       "num": 1,
+       "den": 128.0,
+       "roll": "1d2-1",
+       "mg": true,
+       "notes": null
+      },
+      "Warrior Ring": {
+       "table": "main",
+       "num": 1,
+       "den": 128.0,
+       "roll": "1d2-1",
+       "mg": true,
+       "notes": null
+      },
+      "Berserker Ring": {
+       "table": "main",
+       "num": 1,
+       "den": 128.0,
+       "roll": "1d2-1",
+       "mg": true,
+       "notes": null
+      },
+      "Seers Ring": {
+       "table": "main",
+       "num": 1,
+       "den": 128.0,
+       "roll": "1d2-1",
+       "mg": true,
+       "notes": null
+      },
+      "Seercull": {
+       "table": "main",
+       "num": 1,
+       "den": 128.0,
+       "roll": "1d2-1",
+       "mg": true,
+       "notes": null
+      },
+      "Mud Battlestaff": {
+       "table": "main",
+       "num": 1,
+       "den": 128.0,
+       "roll": "1d2-1",
+       "mg": true,
+       "notes": null
+      }
+     }
+    },
+    "Kurasks": {
+     "kph": 300.0,
+     "notes": null,
+     "tasks": {
+      "Leaf-Bladed Sword": {
+       "table": "main",
+       "num": 1,
+       "den": 384.0,
+       "roll": "1d3-2",
+       "mg": true,
+       "notes": null
+      },
+      "Leaf-Bladed Battleaxe": {
+       "table": "main",
+       "num": 1,
+       "den": 1026.0,
+       "roll": "1d3",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Turoths": {
+     "kph": 450.0,
+     "notes": null,
+     "tasks": {
+      "Leaf-Bladed Sword": {
+       "table": "main",
+       "num": 1,
+       "den": 512.0,
+       "roll": "1d3-2",
+       "mg": true,
+       "notes": null
+      }
+     }
+    },
+    "Light Mystic Pieces": {
+     "kph": 450.0,
+     "notes": null,
+     "tasks": {
+      "Mystic Hat (light)": {
+       "table": "main",
+       "num": 1,
+       "den": 512.0,
+       "roll": "1d2-1",
+       "mg": true,
+       "notes": null
+      },
+      "Mystic Robe Top (light)": {
+       "table": "main",
+       "num": 1,
+       "den": 512.0,
+       "roll": "1d2-1",
+       "mg": true,
+       "notes": "Must come from Kurasks or their superior."
+      },
+      "Mystic Robe Bottom (light)": {
+       "table": "main",
+       "num": 1,
+       "den": 512.0,
+       "roll": "1d2-1",
+       "mg": true,
+       "notes": "Must come from Turoths or their superiors."
+      },
+      "Mystic Boots (light)": {
+       "table": "main",
+       "num": 1,
+       "den": 512.0,
+       "roll": "1d2-1",
+       "mg": true,
+       "notes": null
+      },
+      "Mystic Gloves (light)": {
+       "table": "main",
+       "num": 1,
+       "den": 512.0,
+       "roll": "1d2-1",
+       "mg": true,
+       "notes": null
+      }
+     }
+    }
+   }
+  },
+  "ghorrock-dungeon": {
+   "name": "Ghorrock Dungeon",
+   "region": "The Northern Lands",
+   "neutral": false,
+   "starting_team": 3,
+   "base": 7,
+   "max": 10
+  },
+  "saradomin-bandos": {
+   "name": "Saradomin & Bandos",
+   "region": "The Northern Lands",
+   "neutral": false,
+   "starting_team": 4,
+   "base": 6,
+   "max": 9,
+   "activities": {
+    "General Graardor": {
+     "kph": 31.0,
+     "notes": null,
+     "tasks": {
+      "Bandos Boots": {
+       "table": "main",
+       "num": 1,
+       "den": 384.0,
+       "roll": "1d6",
+       "mg": false,
+       "notes": null
+      },
+      "Bandos Chestplate": {
+       "table": "main",
+       "num": 1,
+       "den": 384.0,
+       "roll": "1d6",
+       "mg": false,
+       "notes": null
+      },
+      "Bandos Tassets": {
+       "table": "main",
+       "num": 1,
+       "den": 384.0,
+       "roll": "1d6",
+       "mg": false,
+       "notes": null
+      },
+      "Bandos Hilt": {
+       "table": "main",
+       "num": 1,
+       "den": 508.0,
+       "roll": "2d8+1",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Commander Zilyana": {
+     "kph": 30.0,
+     "notes": null,
+     "tasks": {
+      "Saradomin Sword": {
+       "table": "main",
+       "num": 1,
+       "den": 127.0,
+       "roll": "1d4",
+       "mg": false,
+       "notes": null
+      },
+      "Saradomin's Light": {
+       "table": "main",
+       "num": 1,
+       "den": 254.0,
+       "roll": "1d4",
+       "mg": false,
+       "notes": null
+      },
+      "Armadyl's Crossbow": {
+       "table": "main",
+       "num": 1,
+       "den": 508.0,
+       "roll": "2d6",
+       "mg": false,
+       "notes": null
+      },
+      "Saradomin Hilt": {
+       "table": "main",
+       "num": 1,
+       "den": 508.0,
+       "roll": "2d6",
+       "mg": false,
+       "notes": null
+      }
+     }
+    }
+   }
+  },
+  "zamorak-armadyl": {
+   "name": "Zamorak & Armadyl",
+   "region": "The Northern Lands",
+   "neutral": false,
+   "starting_team": 4,
+   "base": 6,
+   "max": 9,
+   "activities": {
+    "Kree'ara": {
+     "kph": 30.0,
+     "notes": null,
+     "tasks": {
+      "Armadyl Helmet": {
+       "table": "main",
+       "num": 1,
+       "den": 384.0,
+       "roll": "1d6",
+       "mg": false,
+       "notes": null
+      },
+      "Armadyl Chestplate": {
+       "table": "main",
+       "num": 1,
+       "den": 384.0,
+       "roll": "1d6",
+       "mg": false,
+       "notes": null
+      },
+      "Armadyl Chainskirt": {
+       "table": "main",
+       "num": 1,
+       "den": 384.0,
+       "roll": "1d6",
+       "mg": false,
+       "notes": null
+      },
+      "Armadyl Hilt": {
+       "table": "main",
+       "num": 1,
+       "den": 508.0,
+       "roll": "2d8+1",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "K'ril Tsutsaroth": {
+     "kph": 32.0,
+     "notes": null,
+     "tasks": {
+      "Zamorakian Spear": {
+       "table": "main",
+       "num": 1,
+       "den": 127.0,
+       "roll": "1d4",
+       "mg": false,
+       "notes": null
+      },
+      "Staff of the Dead": {
+       "table": "main",
+       "num": 1,
+       "den": 508.0,
+       "roll": "2d6",
+       "mg": false,
+       "notes": null
+      },
+      "Zamorak Hilt": {
+       "table": "main",
+       "num": 1,
+       "den": 508.0,
+       "roll": "2d6",
+       "mg": false,
+       "notes": null
+      }
+     }
+    }
+   }
+  },
+  "grandroot": {
+   "name": "Grandroot",
+   "region": "The Western Provinces",
+   "neutral": false,
+   "starting_team": 4,
+   "base": 7,
+   "max": 10,
+   "activities": {
+    "Demonic Gorillas": {
+     "kph": 60.0,
+     "notes": null,
+     "tasks": {
+      "Zenyte Shard": {
+       "table": "main",
+       "num": 1,
+       "den": 300.0,
+       "roll": "1d6+1",
+       "mg": false,
+       "notes": null
+      },
+      "Ballista Limbs": {
+       "table": "main",
+       "num": 1,
+       "den": 500.0,
+       "roll": "1d3",
+       "mg": false,
+       "notes": null
+      },
+      "Ballista Spring": {
+       "table": "main",
+       "num": 1,
+       "den": 500.0,
+       "roll": "1d3",
+       "mg": false,
+       "notes": null
+      },
+      "Light Frame": {
+       "table": "main",
+       "num": 1,
+       "den": 750.0,
+       "roll": "1d3",
+       "mg": false,
+       "notes": null
+      },
+      "Heavy Frame": {
+       "table": "main",
+       "num": 1,
+       "den": 1500.0,
+       "roll": "1d10+1",
+       "mg": false,
+       "notes": null
+      },
+      "Monkey Tail": {
+       "table": "main",
+       "num": 1,
+       "den": 1500.0,
+       "roll": "1d10+1",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Kraken": {
+     "kph": 90.0,
+     "notes": null,
+     "tasks": {
+      "Kraken Tentacle": {
+       "table": "main",
+       "num": 1,
+       "den": 400.0,
+       "roll": "1d6",
+       "mg": false,
+       "notes": null
+      },
+      "Trident of the Seas (full)": {
+       "table": "main",
+       "num": 1,
+       "den": 512.0,
+       "roll": "2d4",
+       "mg": false,
+       "notes": null
+      }
+     }
+    }
+   }
+  },
+  "poison-wastes": {
+   "name": "Poison Wastes",
+   "region": "The Western Provinces",
+   "neutral": false,
+   "starting_team": 1,
+   "base": 6,
+   "max": 9,
+   "activities": {
+    "Zulrah": {
+     "kph": 31.0,
+     "notes": null,
+     "tasks": {
+      "Tanzanite Fang": {
+       "table": "main",
+       "num": 1,
+       "den": 512.0,
+       "roll": "3d3kh2",
+       "mg": false,
+       "notes": null
+      },
+      "Magic Fang": {
+       "table": "main",
+       "num": 1,
+       "den": 512.0,
+       "roll": "3d3kh2",
+       "mg": false,
+       "notes": null
+      },
+      "Serpentine Visage": {
+       "table": "main",
+       "num": 1,
+       "den": 512.0,
+       "roll": "3d3kh2",
+       "mg": false,
+       "notes": null
+      },
+      "Uncut Onyx": {
+       "table": "main",
+       "num": 1,
+       "den": 512.0,
+       "roll": "3d3kh2",
+       "mg": false,
+       "notes": null
+      },
+      "Tanzanite Mutagen": {
+       "table": "main",
+       "num": 1,
+       "den": 6553.0,
+       "roll": "3d10",
+       "mg": false,
+       "notes": null
+      },
+      "Magma Mutagen": {
+       "table": "main",
+       "num": 1,
+       "den": 6553.0,
+       "roll": "3d10",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Warped Creatures": {
+     "kph": 300.0,
+     "notes": null,
+     "tasks": {
+      "Warped Sceptre": {
+       "table": "main",
+       "num": 1,
+       "den": 320.0,
+       "roll": "1d2-1",
+       "mg": true,
+       "notes": null
+      }
+     }
+    },
+    "Thermonuclear Smoke Devil": {
+     "kph": 100.0,
+     "notes": null,
+     "tasks": {
+      "Occult Necklace": {
+       "table": "pre",
+       "num": 1,
+       "den": 350.0,
+       "roll": "1d4+1",
+       "mg": false,
+       "notes": null
+      },
+      "Smoke Battlestaff": {
+       "table": "pre",
+       "num": 1,
+       "den": 512.0,
+       "roll": "1d8",
+       "mg": false,
+       "notes": null
+      },
+      "Dragon Chainbody": {
+       "table": "pre",
+       "num": 1,
+       "den": 2000.0,
+       "roll": "1d20",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Smoke Devil": {
+     "kph": 300.0,
+     "notes": null,
+     "tasks": {
+      "Occult Necklace": {
+       "table": "main",
+       "num": 1,
+       "den": 512.0,
+       "roll": "1d4+1",
+       "mg": false,
+       "notes": null
+      }
+     }
+    }
+   }
+  },
+  "prifddinas": {
+   "name": "Prifddinas",
+   "region": "The Western Provinces",
+   "neutral": false,
+   "starting_team": 1,
+   "base": 8,
+   "max": 12,
+   "activities": {
+    "Corrupted Gauntlet": {
+     "kph": 7.0,
+     "notes": null,
+     "tasks": {
+      "Crystal Armor Seed": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 50.0,
+       "roll": "1d8",
+       "mg": false,
+       "notes": null
+      },
+      "Crystal Weapon Seed": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 50.0,
+       "roll": "1d8",
+       "mg": false,
+       "notes": null
+      },
+      "Enhanced Crystal Weapon Seed": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 400.0,
+       "roll": "4d8",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Zalcano": {
+     "kph": 30.0,
+     "notes": null,
+     "tasks": {
+      "Crystal Tool Seed": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 205.0,
+       "roll": "2d6+1",
+       "mg": false,
+       "notes": null
+      },
+      "Zalcano Shard": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 1000.0,
+       "roll": "2d6+1",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Elves (pickpocket)": {
+     "kph": 566.0,
+     "notes": null,
+     "tasks": {
+      "Enhanced Crystal Teleport Seed": {
+       "table": "main",
+       "num": 1,
+       "den": 1024.0,
+       "roll": "1d3",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Elves (kill)": {
+     "kph": 150.0,
+     "notes": null,
+     "tasks": {
+      "Enhanced Crystal Teleport Seed": {
+       "table": "main",
+       "num": 1,
+       "den": 1024.0,
+       "roll": "1d3",
+       "mg": false,
+       "notes": null
+      }
+     }
+    }
+   }
+  },
+  "karamja": {
+   "name": "Karamja",
+   "region": "The Islands of Gielinor",
+   "neutral": false,
+   "starting_team": 3,
+   "base": 8,
+   "max": 12,
+   "activities": {
+    "Tzhaar (non-mej)": {
+     "kph": 300.0,
+     "notes": null,
+     "tasks": {
+      "Obsidian Cape": {
+       "table": "main",
+       "num": 1,
+       "den": 341.3,
+       "roll": "1d2-1",
+       "mg": true,
+       "notes": null
+      },
+      "Toktz-ket-xil": {
+       "table": "main",
+       "num": 1,
+       "den": 512.0,
+       "roll": "1d3-2",
+       "mg": true,
+       "notes": null
+      },
+      "Tzhaar-ket-om": {
+       "table": "main",
+       "num": 1,
+       "den": 512.0,
+       "roll": "1d3-2",
+       "mg": true,
+       "notes": null
+      },
+      "Obsidian Helmet": {
+       "table": "main",
+       "num": 1,
+       "den": 2000.0,
+       "roll": "1d8",
+       "mg": false,
+       "notes": null
+      },
+      "Obsidian Platebody": {
+       "table": "main",
+       "num": 1,
+       "den": 2000.0,
+       "roll": "1d8",
+       "mg": false,
+       "notes": null
+      },
+      "Obsidian Platelegs": {
+       "table": "main",
+       "num": 1,
+       "den": 2000.0,
+       "roll": "1d8",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Tzhaar Mej": {
+     "kph": 180.0,
+     "notes": null,
+     "tasks": {
+      "Obsidian Cape": {
+       "table": "main",
+       "num": 1,
+       "den": 4096.0,
+       "roll": "1d2-1",
+       "mg": true,
+       "notes": null
+      },
+      "Toktz-mej-tal": {
+       "table": "main",
+       "num": 1,
+       "den": 4096.0,
+       "roll": "4d6",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "The Inferno": {
+     "kph": 1.0,
+     "notes": null,
+     "tasks": {
+      "Infernal Cape": {
+       "table": "main",
+       "num": 1,
+       "den": 1.0,
+       "roll": "1d2",
+       "mg": true,
+       "notes": "Special: If you roll a 2, reduces defence by 2"
+      }
+     }
+    },
+    "The Fight Caves": {
+     "kph": 2.0,
+     "notes": null,
+     "tasks": {
+      "Fire Cape": {
+       "table": "main",
+       "num": 1,
+       "den": 1.0,
+       "roll": "1d2-1",
+       "mg": true,
+       "notes": null
+      }
+     }
+    }
+   }
+  },
+  "southern-isles": {
+   "name": "Southern Isles",
+   "region": "The Islands of Gielinor",
+   "neutral": false,
+   "starting_team": 3,
+   "base": 4,
+   "max": 6,
+   "activities": {
+    "Shellbane Gryphon": {
+     "kph": 70.0,
+     "notes": null,
+     "tasks": {
+      "Belle's Folly (tarnished)": {
+       "table": "pre",
+       "num": 1,
+       "den": 75.0,
+       "roll": "1d2",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Gryphon": {
+     "kph": 220.0,
+     "notes": null,
+     "tasks": {
+      "Horn of Plenty": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 1000.0,
+       "roll": "2d3",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "The Mad Angel": {
+     "kph": 50.0,
+     "notes": null,
+     "tasks": {
+      "Hallowfell": {
+       "table": "pre",
+       "num": 1,
+       "den": 127.0,
+       "roll": "1d3",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Golem Crafting": {
+     "kph": 65.0,
+     "notes": null,
+     "tasks": {
+      "Jeweller's Chisel": {
+       "table": "main",
+       "num": 1,
+       "den": 300.0,
+       "roll": "1d6",
+       "mg": false,
+       "notes": null
+      }
+     }
+    }
+   }
+  },
+  "greater-custodia": {
+   "name": "Greater Custodia",
+   "region": "Kourend & Kebos",
+   "neutral": false,
+   "starting_team": 1,
+   "base": 7,
+   "max": 10,
+   "activities": {
+    "Custodian Stalkers": {
+     "kph": 300.0,
+     "notes": null,
+     "tasks": {
+      "Antler Guard": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 650.0,
+       "roll": "19-10d2",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Vardorvis": {
+     "kph": 37.0,
+     "notes": null,
+     "tasks": {
+      "Awakener's Orb": {
+       "table": "main",
+       "num": 1,
+       "den": 80.0,
+       "roll": "1d4",
+       "mg": false,
+       "notes": null
+      },
+      "Chromium Ingot": {
+       "table": "main",
+       "num": 1,
+       "den": 362.0,
+       "roll": "1d6",
+       "mg": false,
+       "notes": null
+      },
+      "Gold Ring": {
+       "table": "main",
+       "num": 2,
+       "den": 1088.0,
+       "roll": "1d6",
+       "mg": false,
+       "notes": "2x Gold Ring drop only counts as one roll."
+      },
+      "Ultor Vestige": {
+       "table": "main",
+       "num": 1,
+       "den": 1088.0,
+       "roll": "1d6",
+       "mg": false,
+       "notes": null
+      },
+      "Executioner's Axe Head": {
+       "table": "main",
+       "num": 1,
+       "den": 1088.0,
+       "roll": "1d10+1",
+       "mg": false,
+       "notes": null
+      },
+      "Virtus Mask": {
+       "table": "main",
+       "num": 1,
+       "den": 3264.0,
+       "roll": "1d10+1",
+       "mg": false,
+       "notes": null
+      },
+      "Virtus Robe Top": {
+       "table": "main",
+       "num": 1,
+       "den": 3264.0,
+       "roll": "1d10+1",
+       "mg": false,
+       "notes": null
+      },
+      "Virtus Robe Bottom": {
+       "table": "main",
+       "num": 1,
+       "den": 3264.0,
+       "roll": "1d10+1",
+       "mg": false,
+       "notes": null
+      }
+     }
+    }
+   }
+  },
+  "kharedsts-landing": {
+   "name": "Kharedst's Landing",
+   "region": "Kourend & Kebos",
+   "neutral": false,
+   "starting_team": 1,
+   "base": 5,
+   "max": 7,
+   "activities": {
+    "Sarachnis": {
+     "kph": 67.0,
+     "notes": null,
+     "tasks": {
+      "Pristine Spider Silk": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 50.0,
+       "roll": "1d3-2",
+       "mg": true,
+       "notes": null
+      },
+      "Sarachnis Cudgel": {
+       "table": "pre",
+       "num": 1,
+       "den": 384.0,
+       "roll": "1d6",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Undead Druids": {
+     "kph": 175.0,
+     "notes": null,
+     "tasks": {
+      "Mask of Ranul": {
+       "table": "main",
+       "num": 1,
+       "den": 1000.0,
+       "roll": "2d4",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Skotizo": {
+     "kph": 1.0,
+     "notes": "The entire totem must be earned during the event",
+     "tasks": {
+      "Dark Claw": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 25.0,
+       "roll": "1d8",
+       "mg": false,
+       "notes": null
+      },
+      "Dark Totem": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 128.0,
+       "roll": "1d20",
+       "mg": false,
+       "notes": null
+      },
+      "Dark Totem Base": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 128.0,
+       "roll": "1d20",
+       "mg": false,
+       "notes": null
+      },
+      "Dark Totem Middle": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 128.0,
+       "roll": "1d20",
+       "mg": false,
+       "notes": null
+      },
+      "Dark Totem Top": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 128.0,
+       "roll": "1d20",
+       "mg": false,
+       "notes": null
+      },
+      "Uncut Onyx": {
+       "table": "main",
+       "num": 1,
+       "den": 1000.0,
+       "roll": "7d7-7",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Evil Chicken Shrine": {
+     "kph": 1.0,
+     "notes": null,
+     "tasks": {
+      "Evil Chicken Head": {
+       "table": "main",
+       "num": 1,
+       "den": 40.0,
+       "roll": "10d12kh1",
+       "mg": false,
+       "notes": null
+      },
+      "Evil Chicken Wings": {
+       "table": "main",
+       "num": 1,
+       "den": 40.0,
+       "roll": "10d12kh1",
+       "mg": false,
+       "notes": null
+      },
+      "Evil Chicken Legs": {
+       "table": "main",
+       "num": 1,
+       "den": 40.0,
+       "roll": "10d12kh1",
+       "mg": false,
+       "notes": null
+      },
+      "Evil Chicken Feet": {
+       "table": "main",
+       "num": 1,
+       "den": 40.0,
+       "roll": "10d12kh1",
+       "mg": false,
+       "notes": null
+      }
+     }
+    }
+   }
+  },
+  "mt-karuulm": {
+   "name": "Mt. Karuulm",
+   "region": "Kourend & Kebos",
+   "neutral": false,
+   "starting_team": 4,
+   "base": 6,
+   "max": 9,
+   "activities": {
+    "Wyrms": {
+     "kph": 200.0,
+     "notes": null,
+     "tasks": {
+      "Dragon Sword": {
+       "table": "main",
+       "num": 1,
+       "den": 2000.0,
+       "roll": "2d3-1",
+       "mg": false,
+       "notes": null
+      },
+      "Dragon Harpoon": {
+       "table": "main",
+       "num": 1,
+       "den": 2000.0,
+       "roll": "2d3-1",
+       "mg": false,
+       "notes": null
+      },
+      "Dragon Knife": {
+       "table": "main",
+       "num": 1,
+       "den": 2000.0,
+       "roll": "1d1",
+       "mg": false,
+       "notes": null
+      },
+      "Dragon Thrownaxe": {
+       "table": "main",
+       "num": 1,
+       "den": 2000.0,
+       "roll": "1d1",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Drakes": {
+     "kph": 120.0,
+     "notes": null,
+     "tasks": {
+      "Drake's Claw": {
+       "table": "main",
+       "num": 1,
+       "den": 512.0,
+       "roll": "1d3",
+       "mg": false,
+       "notes": null
+      },
+      "Drake's Tooth": {
+       "table": "main",
+       "num": 1,
+       "den": 512.0,
+       "roll": "1d3",
+       "mg": false,
+       "notes": null
+      },
+      "Dragon Knife": {
+       "table": "main",
+       "num": 1,
+       "den": 2000.0,
+       "roll": "1d1",
+       "mg": false,
+       "notes": null
+      },
+      "Dragon Thrownaxe": {
+       "table": "main",
+       "num": 1,
+       "den": 2000.0,
+       "roll": "1d1",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Hydras": {
+     "kph": 80.0,
+     "notes": null,
+     "tasks": {
+      "Hydra's Tail": {
+       "table": "pre",
+       "num": 1,
+       "den": 265.0,
+       "roll": "1d4",
+       "mg": false,
+       "notes": null
+      },
+      "Hydra's Eye": {
+       "table": "pre",
+       "num": 1,
+       "den": 1083.0,
+       "roll": "1d4",
+       "mg": false,
+       "notes": null
+      },
+      "Hydra's Fang": {
+       "table": "pre",
+       "num": 1,
+       "den": 1083.0,
+       "roll": "1d4",
+       "mg": false,
+       "notes": null
+      },
+      "Hydra's Heart": {
+       "table": "pre",
+       "num": 1,
+       "den": 1083.0,
+       "roll": "1d4",
+       "mg": false,
+       "notes": null
+      },
+      "Dragon Knife": {
+       "table": "pre",
+       "num": 1,
+       "den": 2000.0,
+       "roll": "1d1",
+       "mg": false,
+       "notes": null
+      },
+      "Dragon Thrownaxe": {
+       "table": "pre",
+       "num": 1,
+       "den": 2000.0,
+       "roll": "1d1",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Alchemical Hydra": {
+     "kph": 29.0,
+     "notes": null,
+     "tasks": {
+      "Hydra's Tail": {
+       "table": "pre",
+       "num": 1,
+       "den": 513.0,
+       "roll": "1d4",
+       "mg": false,
+       "notes": null
+      },
+      "Hydra's Eye": {
+       "table": "pre",
+       "num": 1,
+       "den": 543.3,
+       "roll": "1d4",
+       "mg": false,
+       "notes": null
+      },
+      "Hydra's Fang": {
+       "table": "pre",
+       "num": 1,
+       "den": 543.3,
+       "roll": "1d4",
+       "mg": false,
+       "notes": null
+      },
+      "Hydra's Heart": {
+       "table": "pre",
+       "num": 1,
+       "den": 543.3,
+       "roll": "1d4",
+       "mg": false,
+       "notes": null
+      },
+      "Hydra's Leather": {
+       "table": "pre",
+       "num": 1,
+       "den": 514.0,
+       "roll": "2d6+1",
+       "mg": false,
+       "notes": null
+      },
+      "Hydra's Claw": {
+       "table": "pre",
+       "num": 1,
+       "den": 1001.0,
+       "roll": "2d6+1",
+       "mg": false,
+       "notes": null
+      },
+      "Alchemical Hydra Heads": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 256.0,
+       "roll": "3d3",
+       "mg": false,
+       "notes": null
+      },
+      "Dragon Knife": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 2000.0,
+       "roll": "1d1",
+       "mg": false,
+       "notes": null
+      },
+      "Dragon Thrownaxe": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 2000.0,
+       "roll": "1d1",
+       "mg": false,
+       "notes": null
+      }
+     }
+    }
+   }
+  },
+  "mt-quidamortem": {
+   "name": "Mt. Quidamortem",
+   "region": "Kourend & Kebos",
+   "neutral": false,
+   "starting_team": 1,
+   "base": 12,
+   "max": 18,
+   "activities": {
+    "Chambers of Xeric": {
+     "kph": 43.0,
+     "notes": null,
+     "tasks": {
+      "Dexterous Prayer Scroll": {
+       "table": "main",
+       "num": 1,
+       "den": 466.7,
+       "roll": "2d6-1",
+       "mg": false,
+       "notes": null
+      },
+      "Arcane Prayer Scroll": {
+       "table": "main",
+       "num": 1,
+       "den": 466.7,
+       "roll": "2d6-1",
+       "mg": false,
+       "notes": null
+      },
+      "Twisted Buckler": {
+       "table": "main",
+       "num": 1,
+       "den": 1400.0,
+       "roll": "2d10+2",
+       "mg": false,
+       "notes": null
+      },
+      "Dragon Hunter Crossbow": {
+       "table": "main",
+       "num": 1,
+       "den": 1400.0,
+       "roll": "2d10+2",
+       "mg": false,
+       "notes": null
+      },
+      "Ancestral Hat": {
+       "table": "main",
+       "num": 1,
+       "den": 1400.0,
+       "roll": "2d8+1",
+       "mg": false,
+       "notes": null
+      },
+      "Ancestral Robe Top": {
+       "table": "main",
+       "num": 1,
+       "den": 1400.0,
+       "roll": "2d8+1",
+       "mg": false,
+       "notes": null
+      },
+      "Ancestral Robe Bottom": {
+       "table": "main",
+       "num": 1,
+       "den": 1400.0,
+       "roll": "2d8+1",
+       "mg": false,
+       "notes": null
+      },
+      "Dinh's Bulwark": {
+       "table": "main",
+       "num": 1,
+       "den": 1867.0,
+       "roll": "4d6",
+       "mg": false,
+       "notes": null
+      },
+      "Dragon Claws": {
+       "table": "main",
+       "num": 1,
+       "den": 1867.0,
+       "roll": "4d6",
+       "mg": false,
+       "notes": null
+      },
+      "Elder Maul": {
+       "table": "main",
+       "num": 1,
+       "den": 2800.0,
+       "roll": "4d8kh3",
+       "mg": false,
+       "notes": null
+      },
+      "Kodai Insignia": {
+       "table": "main",
+       "num": 1,
+       "den": 2800.0,
+       "roll": "4d8kh3",
+       "mg": false,
+       "notes": null
+      },
+      "Twisted Bow": {
+       "table": "main",
+       "num": 1,
+       "den": 2800.0,
+       "roll": "9d4",
+       "mg": false,
+       "notes": null
+      }
+     }
+    }
+   }
+  },
+  "outer-kourend": {
+   "name": "Outer Kourend",
+   "region": "Kourend & Kebos",
+   "neutral": false,
+   "starting_team": 4,
+   "base": 10,
+   "max": 15,
+   "activities": {
+    "Yama": {
+     "kph": 9.0,
+     "notes": null,
+     "tasks": {
+      "Dossier": {
+       "table": "main",
+       "num": 1,
+       "den": 12.0,
+       "roll": "1d2-1",
+       "mg": true,
+       "notes": null
+      },
+      "Forgotten Lockbox": {
+       "table": "main",
+       "num": 1,
+       "den": 33.0,
+       "roll": "1d2",
+       "mg": false,
+       "notes": null
+      },
+      "Soulflame Horn": {
+       "table": "main",
+       "num": 1,
+       "den": 300.0,
+       "roll": "1d12+6",
+       "mg": false,
+       "notes": null
+      },
+      "Oathplate Helm": {
+       "table": "main",
+       "num": 1,
+       "den": 600.0,
+       "roll": "4d6kh3",
+       "mg": false,
+       "notes": null
+      },
+      "Oathplate Chest": {
+       "table": "main",
+       "num": 1,
+       "den": 600.0,
+       "roll": "4d6kh3",
+       "mg": false,
+       "notes": null
+      },
+      "Oathplate Legs": {
+       "table": "main",
+       "num": 1,
+       "den": 600.0,
+       "roll": "4d6kh3",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Wintertodt": {
+     "kph": 48.0,
+     "notes": null,
+     "tasks": {
+      "Pyromancer Hood": {
+       "table": "main",
+       "num": 1,
+       "den": 150.0,
+       "roll": "1d4+1",
+       "mg": false,
+       "notes": null
+      },
+      "Pyromancer Garb": {
+       "table": "main",
+       "num": 1,
+       "den": 150.0,
+       "roll": "1d4+1",
+       "mg": false,
+       "notes": null
+      },
+      "Pyromancer Robe": {
+       "table": "main",
+       "num": 1,
+       "den": 150.0,
+       "roll": "1d4+1",
+       "mg": false,
+       "notes": null
+      },
+      "Pyromancer Boots": {
+       "table": "main",
+       "num": 1,
+       "den": 150.0,
+       "roll": "1d4+1",
+       "mg": false,
+       "notes": null
+      },
+      "Tome of Fire": {
+       "table": "main",
+       "num": 1,
+       "den": 1000.0,
+       "roll": "2d8",
+       "mg": false,
+       "notes": null
+      },
+      "Dragon Axe": {
+       "table": "main",
+       "num": 1,
+       "den": 10000.0,
+       "roll": "10d12kh1",
+       "mg": false,
+       "notes": null
+      }
+     }
+    }
+   }
+  },
+  "avium-proudlands": {
+   "name": "Avium Proudlands",
+   "region": "Varlamore",
+   "neutral": false,
+   "starting_team": 1,
+   "base": 10,
+   "max": 15,
+   "activities": {
+    "Hunter's Guild": {
+     "kph": 16.0,
+     "notes": null,
+     "tasks": {
+      "Guild Hunter Headwear": {
+       "table": "main",
+       "num": 1,
+       "den": 200.0,
+       "roll": "1d10+1",
+       "mg": false,
+       "notes": null
+      },
+      "Guild Hunter Top": {
+       "table": "main",
+       "num": 1,
+       "den": 200.0,
+       "roll": "1d10+1",
+       "mg": false,
+       "notes": null
+      },
+      "Guild Hunter Legs": {
+       "table": "main",
+       "num": 1,
+       "den": 200.0,
+       "roll": "1d10+1",
+       "mg": false,
+       "notes": null
+      },
+      "Guild Hunter Boots": {
+       "table": "main",
+       "num": 1,
+       "den": 200.0,
+       "roll": "1d10+1",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Frost Nagua": {
+     "kph": 250.0,
+     "notes": null,
+     "tasks": {
+      "Pendant of Ates": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 100.0,
+       "roll": "1d3-2",
+       "mg": true,
+       "notes": null
+      },
+      "Glacial Temotli": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 500.0,
+       "roll": "2d3kh1",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Amoxliatl": {
+     "kph": 71.0,
+     "notes": null,
+     "tasks": {
+      "Pendant of Ates": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 25.0,
+       "roll": "1d3-2",
+       "mg": true,
+       "notes": null
+      },
+      "Glacial Temotli": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 100.0,
+       "roll": "2d3kh1",
+       "mg": false,
+       "notes": null
+      }
+     }
+    }
+   }
+  },
+  "cam-torum": {
+   "name": "Cam Torum",
+   "region": "Varlamore",
+   "neutral": false,
+   "starting_team": 3,
+   "base": 9,
+   "max": 13,
+   "activities": {
+    "Moons of Peril": {
+     "kph": 18.0,
+     "notes": null,
+     "tasks": {
+      "Blood Moon Helm": {
+       "table": "pre",
+       "num": 1,
+       "den": 224.0,
+       "roll": "2d3",
+       "mg": false,
+       "notes": null
+      },
+      "Blood Moon Chestplate": {
+       "table": "pre",
+       "num": 1,
+       "den": 224.0,
+       "roll": "2d3",
+       "mg": false,
+       "notes": null
+      },
+      "Blood Moon Tassets": {
+       "table": "pre",
+       "num": 1,
+       "den": 224.0,
+       "roll": "2d3",
+       "mg": false,
+       "notes": null
+      },
+      "Dual Macuahuitl": {
+       "table": "pre",
+       "num": 1,
+       "den": 224.0,
+       "roll": "2d3",
+       "mg": false,
+       "notes": null
+      },
+      "Blue Moon Helm": {
+       "table": "pre",
+       "num": 1,
+       "den": 224.0,
+       "roll": "1d6",
+       "mg": false,
+       "notes": null
+      },
+      "Blue Moon Chestplate": {
+       "table": "pre",
+       "num": 1,
+       "den": 224.0,
+       "roll": "1d6",
+       "mg": false,
+       "notes": null
+      },
+      "Blue Moon Tassets": {
+       "table": "pre",
+       "num": 1,
+       "den": 224.0,
+       "roll": "1d6",
+       "mg": false,
+       "notes": null
+      },
+      "Blue Moon Spear": {
+       "table": "pre",
+       "num": 1,
+       "den": 224.0,
+       "roll": "1d6",
+       "mg": false,
+       "notes": null
+      },
+      "Eclipse Moon Helm": {
+       "table": "pre",
+       "num": 1,
+       "den": 224.0,
+       "roll": "3d4kh1",
+       "mg": false,
+       "notes": null
+      },
+      "Eclipse Moon Chestplate": {
+       "table": "pre",
+       "num": 1,
+       "den": 224.0,
+       "roll": "3d4kh1",
+       "mg": false,
+       "notes": null
+      },
+      "Eclipse Moon Tassets": {
+       "table": "pre",
+       "num": 1,
+       "den": 224.0,
+       "roll": "3d4kh1",
+       "mg": false,
+       "notes": null
+      },
+      "Eclipse Atlatl": {
+       "table": "pre",
+       "num": 1,
+       "den": 224.0,
+       "roll": "3d4kh1",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Sulphur Nagua": {
+     "kph": 290.0,
+     "notes": null,
+     "tasks": {
+      "Sulphur Blades": {
+       "table": "pre",
+       "num": 1,
+       "den": 450.0,
+       "roll": "2d2",
+       "mg": false,
+       "notes": null
+      }
+     }
+    }
+   }
+  },
+  "fortis-colosseum": {
+   "name": "Fortis Colosseum",
+   "region": "Varlamore",
+   "neutral": false,
+   "starting_team": 4,
+   "base": 15,
+   "max": 18,
+   "activities": {
+    "Fortis Colosseum": {
+     "kph": 2.0,
+     "notes": "If a drop is obtained after completing the Colosseum (from a wave 12 chest), 1d3-1 is added to the roll.",
+     "tasks": {
+      "Echo Crystal": {
+       "table": "main",
+       "num": 1,
+       "den": 12.44,
+       "roll": "2d3",
+       "mg": false,
+       "notes": null
+      },
+      "Sunfire Fanatic Helm": {
+       "table": "main",
+       "num": 1,
+       "den": 25.29,
+       "roll": "2d4",
+       "mg": false,
+       "notes": null
+      },
+      "Sunfire Fanatic Cuirass": {
+       "table": "main",
+       "num": 1,
+       "den": 25.29,
+       "roll": "2d4",
+       "mg": false,
+       "notes": null
+      },
+      "Sunfire Fanatic Chausses": {
+       "table": "main",
+       "num": 1,
+       "den": 25.29,
+       "roll": "2d4",
+       "mg": false,
+       "notes": null
+      },
+      "Tonzaltics of Ralos": {
+       "table": "main",
+       "num": 1,
+       "den": 83.61,
+       "roll": "3d6",
+       "mg": false,
+       "notes": null
+      }
+     }
+    }
+   }
+  },
+  "the-darkfrost": {
+   "name": "The Darkfrost",
+   "region": "Varlamore",
+   "neutral": false,
+   "starting_team": 1,
+   "base": 7,
+   "max": 10,
+   "activities": {
+    "Hueycoatl": {
+     "kph": 9.0,
+     "notes": null,
+     "tasks": {
+      "Hueycoatl Hide": {
+       "table": "main",
+       "num": 1,
+       "den": 28.64,
+       "roll": "1d4",
+       "mg": false,
+       "notes": null
+      },
+      "Tome of Earth": {
+       "table": "main",
+       "num": 1,
+       "den": 90.0,
+       "roll": "1d8+1",
+       "mg": false,
+       "notes": null
+      },
+      "Dragon Hunter Wand": {
+       "table": "main",
+       "num": 1,
+       "den": 105.0,
+       "roll": "3d6",
+       "mg": false,
+       "notes": null
+      }
+     }
+    }
+   }
+  },
+  "tlati-rainforest": {
+   "name": "Tlati Rainforest",
+   "region": "Varlamore",
+   "neutral": false,
+   "starting_team": 3,
+   "base": 7,
+   "max": 10,
+   "activities": {
+    "Doom of Mokhaiotl": {
+     "kph": 18.0,
+     "notes": null,
+     "tasks": {
+      "Mokhaiotl Waystone": {
+       "table": "main",
+       "num": 1,
+       "den": 15.0,
+       "roll": "1d2-1",
+       "mg": true,
+       "notes": "Can only be claimed from Delve 4 or deeper"
+      },
+      "Avernic Treads": {
+       "table": "main",
+       "num": 1,
+       "den": 540.0,
+       "roll": "3d4-1",
+       "mg": false,
+       "notes": null
+      },
+      "Eye of Ayak": {
+       "table": "main",
+       "num": 1,
+       "den": 540.0,
+       "roll": "2d6",
+       "mg": false,
+       "notes": null
+      },
+      "Mokhaiotl Cloth": {
+       "table": "main",
+       "num": 1,
+       "den": 540.0,
+       "roll": "3d6kh2",
+       "mg": false,
+       "notes": null
+      }
+     }
+    },
+    "Earthen Nagua": {
+     "kph": 230.0,
+     "notes": null,
+     "tasks": {
+      "Earthbound Tecpatl": {
+       "table": "tertiary",
+       "num": 1,
+       "den": 400.0,
+       "roll": "1d2",
+       "mg": false,
+       "notes": null
+      }
+     }
+    }
+   }
+  },
+  "frozen-plateau-mage-s-bank": {
+   "name": "Frozen Plateau & Mage's Bank",
+   "region": "Neutral Territories",
+   "neutral": true,
+   "starting_team": null,
+   "base": 999,
+   "max": 999
+  },
+  "misthalin": {
+   "name": "Misthalin",
+   "region": "Neutral Territories",
+   "neutral": true,
+   "starting_team": null,
+   "base": 999,
+   "max": 999
+  },
+  "northern-kandarin": {
+   "name": "Northern Kandarin",
+   "region": "Neutral Territories",
+   "neutral": true,
+   "starting_team": null,
+   "base": 999,
+   "max": 999
+  },
+  "shayzien": {
+   "name": "Shayzien",
+   "region": "Neutral Territories",
+   "neutral": true,
+   "starting_team": null,
+   "base": 999,
+   "max": 999
+  },
+  "southern-kandarin": {
+   "name": "Southern Kandarin",
+   "region": "Neutral Territories",
+   "neutral": true,
+   "starting_team": null,
+   "base": 999,
+   "max": 999
+  },
+  "troll-county": {
+   "name": "Troll County",
+   "region": "Neutral Territories",
+   "neutral": true,
+   "starting_team": null,
+   "base": 999,
+   "max": 999
+  },
+  "senntisten": {
+   "name": "Senntisten",
+   "region": "Altar of Zaros",
+   "neutral": true,
+   "starting_team": null,
+   "base": 999,
+   "max": 999
+  }
+ },
+ "borders": [
+  [
+   "annakarl",
+   "bleakwater"
+  ],
+  [
+   "annakarl",
+   "carrallanger"
+  ],
+  [
+   "bleakwater",
+   "carrallanger"
+  ],
+  [
+   "dareeyak",
+   "old-ghorrock"
+  ],
+  [
+   "dareeyak",
+   "carrallanger"
+  ],
+  [
+   "old-ghorrock",
+   "annakarl"
+  ],
+  [
+   "asgarnia-major",
+   "the-abyss"
+  ],
+  [
+   "asgarnia-major",
+   "karamja"
+  ],
+  [
+   "fossil-island",
+   "bleakwater"
+  ],
+  [
+   "lassar",
+   "asgarnia-major"
+  ],
+  [
+   "lassar",
+   "dareeyak"
+  ],
+  [
+   "paddewwa",
+   "lassar"
+  ],
+  [
+   "paddewwa",
+   "asgarnia-major"
+  ],
+  [
+   "paddewwa",
+   "the-abyss"
+  ],
+  [
+   "paddewwa",
+   "dareeyak"
+  ],
+  [
+   "paddewwa",
+   "carrallanger"
+  ],
+  [
+   "barrows",
+   "kharyrll"
+  ],
+  [
+   "gravewater",
+   "ver-sinhaza"
+  ],
+  [
+   "gravewater",
+   "kharyrll"
+  ],
+  [
+   "gravewater",
+   "fossil-island"
+  ],
+  [
+   "gravewater",
+   "southern-isles"
+  ],
+  [
+   "kharyrll",
+   "kharidian-desert"
+  ],
+  [
+   "kharyrll",
+   "bleakwater"
+  ],
+  [
+   "vampyrium-darkmeyer",
+   "gravewater"
+  ],
+  [
+   "vampyrium-darkmeyer",
+   "ver-sinhaza"
+  ],
+  [
+   "vampyrium-darkmeyer",
+   "barrows"
+  ],
+  [
+   "jaltevas-pyramid",
+   "kharidian-desert"
+  ],
+  [
+   "jaltevas-pyramid",
+   "southern-isles"
+  ],
+  [
+   "kharidian-desert",
+   "southern-isles"
+  ],
+  [
+   "the-abyss",
+   "kharidian-desert"
+  ],
+  [
+   "fremennik-region",
+   "zamorak-armadyl"
+  ],
+  [
+   "fremennik-region",
+   "grandroot"
+  ],
+  [
+   "fremennik-region",
+   "outer-kourend"
+  ],
+  [
+   "ghorrock-dungeon",
+   "saradomin-bandos"
+  ],
+  [
+   "ghorrock-dungeon",
+   "zamorak-armadyl"
+  ],
+  [
+   "saradomin-bandos",
+   "zamorak-armadyl"
+  ],
+  [
+   "saradomin-bandos",
+   "dareeyak"
+  ],
+  [
+   "saradomin-bandos",
+   "old-ghorrock"
+  ],
+  [
+   "grandroot",
+   "karamja"
+  ],
+  [
+   "poison-wastes",
+   "fortis-colosseum"
+  ],
+  [
+   "poison-wastes",
+   "avium-proudlands"
+  ],
+  [
+   "poison-wastes",
+   "karamja"
+  ],
+  [
+   "prifddinas",
+   "poison-wastes"
+  ],
+  [
+   "prifddinas",
+   "grandroot"
+  ],
+  [
+   "prifddinas",
+   "kharedsts-landing"
+  ],
+  [
+   "karamja",
+   "southern-isles"
+  ],
+  [
+   "kharedsts-landing",
+   "greater-custodia"
+  ],
+  [
+   "mt-karuulm",
+   "outer-kourend"
+  ],
+  [
+   "mt-quidamortem",
+   "mt-karuulm"
+  ],
+  [
+   "mt-quidamortem",
+   "greater-custodia"
+  ],
+  [
+   "outer-kourend",
+   "kharedsts-landing"
+  ],
+  [
+   "avium-proudlands",
+   "the-darkfrost"
+  ],
+  [
+   "avium-proudlands",
+   "cam-torum"
+  ],
+  [
+   "fortis-colosseum",
+   "avium-proudlands"
+  ],
+  [
+   "the-darkfrost",
+   "cam-torum"
+  ],
+  [
+   "the-darkfrost",
+   "greater-custodia"
+  ],
+  [
+   "tlati-rainforest",
+   "cam-torum"
+  ],
+  [
+   "tlati-rainforest",
+   "greater-custodia"
+  ]
+ ]
+}
