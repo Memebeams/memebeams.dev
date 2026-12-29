@@ -15,7 +15,7 @@ projects:
               - key: NODE_VERSION
                 value: 22.24.0
               - key: NX_DAEMON
-                value: "false"
+                value: 'false'
             routes:
               - type: rewrite
                 source: /*
@@ -49,7 +49,7 @@ projects:
               - key: NODE_VERSION
                 value: 22.24.0
               - key: NX_DAEMON
-                value: "false"
+                value: 'false'
             domains:
               - battleship.memebeams.dev
 
