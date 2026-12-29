@@ -84,6 +84,8 @@ export class SyncFeature {
 
   private guild: Guild;
   private registeredMembers: { [rsn: string]: GuildMember } = {};
+  // Saved registrations Discord couldn't load, such as people who left the server.
+  private unloadedMemberIds: { [rsn: string]: string } = {};
   private members: { [displayName: string]: GuildMember } = {};
 
   public async init(client: Client) {
@@ -176,6 +178,12 @@ export class SyncFeature {
           delete this.registeredMembers[oldEntry[0]];
         }
 
+        for (const [key, id] of Object.entries(this.unloadedMemberIds)) {
+          if (key === rsn || id === member.id) {
+            delete this.unloadedMemberIds[key];
+          }
+        }
+
         this.registeredMembers[rsn] = member;
         await this.saveRegisteredMembers();
         await interaction.editReply({
@@ -195,7 +203,7 @@ export class SyncFeature {
           acc[rsn] = member.id;
           return acc;
         },
-        {}
+        { ...this.unloadedMemberIds }
       );
 
       await writeFile(file, JSON.stringify(memberIds));
@@ -216,9 +224,13 @@ export class SyncFeature {
         memberIdsJson.toString()
       );
 
-      for (let [rsn, id] of Object.entries(memberIds)) {
-        const member = await this.guild.members.fetch(id);
-        this.registeredMembers[rsn] = member;
+      for (const [rsn, id] of Object.entries(memberIds)) {
+        try {
+          this.registeredMembers[rsn] = await this.guild.members.fetch(id);
+        } catch (error) {
+          this.unloadedMemberIds[rsn] = id;
+          console.warn(`Could not load the member for RSN '${rsn}':`, error);
+        }
       }
 
       console.info('Members loaded!');
