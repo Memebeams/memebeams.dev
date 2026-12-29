@@ -15,7 +15,8 @@ The websites are separate static sites, set up by `render.yaml` in the repositor
 
 | Address | What | Hosted as |
 |---|---|---|
-| `memebeams.dev` | Clan website | Static site |
+| `memebeams.dev` | Placeholder page (`apps/home`) | Static site |
+| `clan.memebeams.dev` | Clan website | Static site |
 | `battleship.memebeams.dev` | Battleship website | Static site |
 | `api.memebeams.dev` | Battleship API and bounty sync | This service |
 | `admin.memebeams.dev` | Taskman Tactics admin site and API | This service, once `TT_ENABLED` is on |
@@ -38,10 +39,11 @@ To go back, change the runtime to Node again, with build command `npm run build:
 
 1. On the service, open **Settings > Custom Domains** and add `api.memebeams.dev`.
 2. At your DNS provider, add a CNAME record named `api` that points to `memebeams-dev.onrender.com`. Back in Render, click **Verify**.
-3. In Render, choose **New > Blueprint** and pick this repository. It creates the clan and battleship sites in a project called Clan.
+3. In Render, choose **New > Blueprint** and pick this repository. It creates the placeholder, clan and battleship sites in a project called Clan.
 4. Add DNS records for them, using each site's own `onrender.com` address:
-   - `memebeams.dev` itself: an ANAME or ALIAS record to the `clan-site` address, or else an A record to `216.24.57.1`. On Cloudflare, use a CNAME.
-   - `www`: a CNAME to the `clan-site` address.
+   - `memebeams.dev` itself: an ANAME or ALIAS record to the `memebeams-home` address, or else an A record to `216.24.57.1`. On Cloudflare, use a CNAME.
+   - `www`: a CNAME to the `memebeams-home` address.
+   - `clan`: a CNAME to the `clan-site` address.
    - `battleship`: a CNAME to the `clan-battleship` address.
 5. Remove any other A, AAAA or CNAME records on those same names. Leave MX and TXT records alone.
 6. Verify each domain in Render, then move the existing service into the Clan project.

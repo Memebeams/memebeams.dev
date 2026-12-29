@@ -5,6 +5,19 @@ projects:
     environments:
       - name: Production
         services:
+          # Placeholder page for the bare domain
+          - type: web
+            runtime: static
+            name: memebeams-home
+            branch: main
+            buildCommand: echo "Nothing to build"
+            staticPublishPath: apps/home
+            domains:
+              - memebeams.dev
+            buildFilter:
+              paths:
+                - apps/home/**
+
           - type: web
             runtime: static
             name: clan-site
@@ -21,7 +34,7 @@ projects:
                 source: /*
                 destination: /index.html
             domains:
-              - memebeams.dev
+              - clan.memebeams.dev
             buildFilter:
               paths:
                 - apps/memebeams-dev/**
