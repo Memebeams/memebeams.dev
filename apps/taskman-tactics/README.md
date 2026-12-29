@@ -2,16 +2,19 @@
 
 The clan webapp runs as one Docker service on Render:
 
-| Part | Address |
+| Address | What |
 |---|---|
-| Battleship API | `/api/battleship/...` (unchanged) |
-| Bounty bot | Discord, plus `/sync-bounty` (unchanged) |
-| Taskman Tactics admin site and API | everything else, when `TT_ENABLED=true` |
-| Taskman Tactics bot | Discord, when `TT_RUN_BOT=true` |
+| `/` | Placeholder page (`apps/home`) |
+| `/clan` | Clan website |
+| `/battleship/` | Battleship website |
+| `/api/battleship/...`, `/sync-bounty` | Battleship API and bounty sync |
+| `/map/` | Taskman Tactics map, when `TT_ENABLED=true` |
+| `/tt-admin` | Taskman Tactics admin site, when `TT_ENABLED=true` |
+| `/api/...` | Taskman Tactics API, when `TT_ENABLED=true` |
 
-With `TT_ENABLED` off, the service behaves as it did before Taskman Tactics was added. The public map is a separate free static site.
+The bounty bot runs in the same service, and so does the Taskman Tactics bot when `TT_RUN_BOT=true`. The same addresses work on `memebeams.dev` and `memebeams-dev.onrender.com`. Use the admin site at `https://memebeams-dev.onrender.com/tt-admin`.
 
-The Taskman Tactics code isn't copied here. The `Dockerfile` downloads fixed versions of `tt-admin` and `tt-sherlock`, and `build-map.sh` does the same for `tt-map`. To update one, change its commit there. Only `tt-sherlock` has a license, so get the owner's OK before running the others.
+The battleship website and the Taskman Tactics code aren't copied here. The `Dockerfile` downloads fixed versions of them, so a change to `osrs-battleship` shows up on this site once `BATTLESHIP_REF` there is updated. `one-address.sh` and `patch-bot.sh` hold the small changes made to them. Only `tt-sherlock` has a license, so get the owner's OK before running the rest of Taskman Tactics.
 
 ## Moving the live service to Docker
 
@@ -23,6 +26,15 @@ Do this once, with `TT_ENABLED` unset, at a quiet time. The clan bot and API are
 4. Check `/bounty` in Discord and the battleship site.
 
 To go back, change the runtime to Node again, with build command `npm run build:render` and start command `npm run serve:render`.
+
+## Using memebeams.dev
+
+1. On the service, open **Settings > Custom Domains** and add `memebeams.dev`. Render adds `www.memebeams.dev` too, as a redirect.
+2. At your DNS provider, add:
+   - for `memebeams.dev` itself, an ANAME or ALIAS record to `memebeams-dev.onrender.com`, or else an A record to `216.24.57.1`. On Cloudflare, use a CNAME.
+   - for `www`, a CNAME record to `memebeams-dev.onrender.com`.
+3. Remove any other A, AAAA or CNAME records on those two names. Leave MX and TXT records alone.
+4. Back in Render, click **Verify** on both.
 
 ## Turning on Taskman Tactics
 
@@ -46,7 +58,7 @@ That covers 17 of the map's 43 territories. Change the slug `kharyll` to `kharyr
 
 Taskman Tactics needs its own Discord bot, separate from the bounty bot, with the Server Members and Message Content intents on.
 
-1. Create the roles, a tech warnings channel, one category per team, and private categories for the regions.
+1. Create the roles, a tech warnings channel, one private category per team, and private categories for the regions.
 2. Enter each region's category ID in the admin site first. Otherwise the bot creates territory channels that everyone can see.
 3. Set these, then deploy:
    - `TT_RUN_BOT=true`, `TT_DISCORD_TOKEN`, `EVENT_STARTS_AT` (UTC, such as `2027-07-01T18:00:00Z`)
@@ -58,12 +70,7 @@ Taskman Tactics needs its own Discord bot, separate from the bounty bot, with th
 
 ## The map
 
-Create a free Render static site from this repository with:
-
-- Build command: `bash apps/taskman-tactics/build-map.sh`
-- Publish directory: `map-dist`
-- Environment: `ADMIN_URL=https://memebeams-dev.onrender.com`
-- A rewrite from `/*` to `/index.html`
+The map is at `/map/` as soon as `TT_ENABLED` is on. The bot's links in Discord go to `https://memebeams.dev/map`, set by `TT_MAP_URL` in the `Dockerfile`.
 
 ## Good to know
 

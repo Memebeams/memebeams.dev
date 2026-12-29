@@ -7,7 +7,5 @@ tmp
 coverage
 var
 .env
-map-src
-map-dist
 *.aseprite
 *.ase
