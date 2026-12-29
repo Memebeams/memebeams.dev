@@ -9,7 +9,7 @@ WORKDIR /app/clan
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
-RUN NX_DAEMON=false NX_NO_CLOUD=true npx nx build ri && npm prune --omit=dev --no-audit --no-fund
+RUN NX_DAEMON=false npx nx build ri && npm prune --omit=dev --no-audit --no-fund
 
 FROM ubuntu:26.04 AS base
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \

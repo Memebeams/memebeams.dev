@@ -85,6 +85,5 @@
     "@nx/angular:component": {
       "style": "css"
     }
-  },
-  "nxCloudAccessToken": "YzEwYTU1YWUtMTdhOS00YzA3LTk1NDEtMmE3OTJkOThiOTAyfHJlYWQtd3JpdGU="
+  }
 }

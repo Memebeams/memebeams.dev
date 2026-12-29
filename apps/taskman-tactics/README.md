@@ -17,9 +17,9 @@ The Taskman Tactics code isn't copied here. The `Dockerfile` downloads fixed ver
 
 Do this once, with `TT_ENABLED` unset, at a quiet time. The clan bot and API are down briefly while it switches.
 
-1. In Render, take a copy of `/var/data` from the service's Shell.
-2. Merge this branch into `main`. Auto-deploy still builds with the old Node settings at this point, which is fine.
-3. In the service's **Settings > Build > Source > Edit**, change the runtime from Node to **Docker** and deploy. The disk stays at `/var/data`.
+1. Render snapshots the disk daily, which covers the data. For a newer copy, download `/var/data` from the service's Shell first.
+2. In the service's **Settings > Build > Source > Edit**, keep this repository and the `main` branch, change the runtime from Node to **Docker**, and deploy. The disk stays at `/var/data`.
+3. Check in the deploy log that it is building the latest commit on `main`.
 4. Check `/bounty` in Discord and the battleship site.
 
 To go back, change the runtime to Node again, with build command `npm run build:render` and start command `npm run serve:render`.
