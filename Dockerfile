@@ -101,5 +101,7 @@ COPY apps/taskman-tactics/start.sh /usr/local/bin/start-clan
 RUN chmod +x /usr/local/bin/start-clan \
     && php /app/tools/sqlite.php /app/admin/config/database.php /app/sherlock/vendor/laracord/framework/config/database.php \
     && rm -rf /app/admin/public/storage \
-    && ln -s /var/data/taskman/admin-storage/app/public /app/admin/public/storage
+    && ln -s /var/data/taskman/admin-storage/app/public /app/admin/public/storage \
+    # Laracord keeps its cache here whatever CACHE_STORE says, and the bot runs as www-data.
+    && chown -R www-data:www-data /app/sherlock/.laracord
 CMD ["start-clan"]

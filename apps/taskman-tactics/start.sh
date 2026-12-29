@@ -48,7 +48,7 @@ setup_tt() {
 
 tt_bot() {
   cd /app/sherlock &&
-    exec env APP_NAME=Sherlock CACHE_STORE=array STORAGE_PATH="$TT/bot-storage" HTTP_SERVER=127.0.0.1:8090 \
+    exec env APP_NAME=Sherlock STORAGE_PATH="$TT/bot-storage" HTTP_SERVER=127.0.0.1:8090 \
       DISCORD_TOKEN="${TT_DISCORD_TOKEN:-}" \
       "${as_web[@]}" php -d memory_limit=256M laracord bot:boot --no-interaction
 }
