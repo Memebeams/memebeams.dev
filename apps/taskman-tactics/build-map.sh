@@ -1,7 +1,7 @@
 #!/bin/bash
 # Builds the public map (tt-map) against your own admin site. Used by the Render static site.
 set -euo pipefail
-: "${ADMIN_URL:?Set ADMIN_URL to the admin site address, e.g. https://memebeams-dev.onrender.com}"
+: "${ADMIN_URL:?Set ADMIN_URL to the admin site address, e.g. https://admin.memebeams.dev}"
 REF="${TT_MAP_REF:-b2a1ac71cb88412e7f81e2ba72c28f13f2e4ec8a}"
 rm -rf map-src map-dist
 git init -q map-src && cd map-src

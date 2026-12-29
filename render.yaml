@@ -1,0 +1,76 @@
+# The clan's static sites on Render. The server (bounty bot, APIs, Taskman Tactics admin) isn't
+# listed here: it is the existing "memebeams.dev" service, built from the Dockerfile.
+projects:
+  - name: Clan
+    environments:
+      - name: Production
+        services:
+          - type: web
+            runtime: static
+            name: clan-site
+            branch: main
+            buildCommand: npm ci && npx nx build memebeams-dev --base-href=/
+            staticPublishPath: dist/apps/memebeams-dev/browser
+            envVars:
+              - key: NODE_VERSION
+                value: 22.24.0
+              - key: NX_DAEMON
+                value: "false"
+            routes:
+              - type: rewrite
+                source: /*
+                destination: /index.html
+            domains:
+              - memebeams.dev
+            buildFilter:
+              paths:
+                - apps/memebeams-dev/**
+                - libs/**
+                - nx.json
+                - package.json
+                - package-lock.json
+                - tsconfig.base.json
+
+          - type: web
+            runtime: static
+            name: clan-battleship
+            repo: https://github.com/Memebeams/osrs-battleship
+            branch: main
+            # The repository points at the server's onrender.com address, which its GitHub Pages copy keeps using.
+            buildCommand: >-
+              sed -i "s#https://memebeams-dev.onrender.com#$API_URL#" src/lib/shared/src/lib/environments/environment.prod.ts
+              && grep -q "'$API_URL/api/battleship'" src/lib/shared/src/lib/environments/environment.prod.ts
+              && npm ci
+              && npx nx build osrs-battleship --configuration=production --base-href=/
+            staticPublishPath: dist/osrs-battleship/browser
+            envVars:
+              - key: API_URL
+                value: https://api.memebeams.dev
+              - key: NODE_VERSION
+                value: 22.24.0
+              - key: NX_DAEMON
+                value: "false"
+            domains:
+              - battleship.memebeams.dev
+
+          # The Taskman Tactics map. Uncomment when TT_ENABLED is on.
+          # - type: web
+          #   runtime: static
+          #   name: clan-tt-map
+          #   branch: main
+          #   buildCommand: bash apps/taskman-tactics/build-map.sh
+          #   staticPublishPath: map-dist
+          #   envVars:
+          #     - key: ADMIN_URL
+          #       value: https://admin.memebeams.dev
+          #     - key: NODE_VERSION
+          #       value: 22.24.0
+          #   routes:
+          #     - type: rewrite
+          #       source: /*
+          #       destination: /index.html
+          #   domains:
+          #     - map.memebeams.dev
+          #   buildFilter:
+          #     paths:
+          #       - apps/taskman-tactics/build-map.sh

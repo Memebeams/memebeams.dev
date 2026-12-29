@@ -3,6 +3,7 @@
 #   apps/taskman-tactics  Taskman Tactics admin site and Discord bot (PHP), off unless TT_ENABLED=true
 ARG TT_ADMIN_REF=3e3aed2b25115f61dc425370e082f1b4a95e41b0
 ARG TT_SHERLOCK_REF=d02eacd5ab2b7075fbb39c211f13a6897994c2ea
+ARG TT_MAP_URL=https://map.memebeams.dev
 
 FROM node:22-bookworm-slim AS clan
 WORKDIR /app/clan
@@ -22,6 +23,7 @@ WORKDIR /app
 FROM base AS tt-source
 ARG TT_ADMIN_REF
 ARG TT_SHERLOCK_REF
+ARG TT_MAP_URL
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git unzip composer
 RUN set -eu; \
     for pair in "admin tt-admin $TT_ADMIN_REF" "sherlock tt-sherlock $TT_SHERLOCK_REF"; do \
@@ -32,6 +34,8 @@ RUN set -eu; \
       rm -rf "/app/$1/.git"; \
     done
 RUN cd /app/admin && composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+COPY apps/taskman-tactics/patch-bot.sh /tmp/
+RUN bash /tmp/patch-bot.sh /app/sherlock "$TT_MAP_URL" && php -l /app/sherlock/app/Tasks/DiscordStructureSyncTask.php
 RUN cd /app/sherlock && composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
 
 FROM node:23-bookworm-slim AS tt-assets

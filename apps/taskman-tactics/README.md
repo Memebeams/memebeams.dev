@@ -9,7 +9,17 @@ The clan webapp runs as one Docker service on Render:
 | Taskman Tactics admin site and API | everything else, when `TT_ENABLED=true` |
 | Taskman Tactics bot | Discord, when `TT_RUN_BOT=true` |
 
-With `TT_ENABLED` off, the service behaves as it did before Taskman Tactics was added. The public map is a separate free static site.
+With `TT_ENABLED` off, the service behaves as it did before Taskman Tactics was added.
+
+The websites are separate static sites, set up by `render.yaml` in the repository root:
+
+| Address | What | Hosted as |
+|---|---|---|
+| `memebeams.dev` | Clan website | Static site |
+| `battleship.memebeams.dev` | Battleship website | Static site |
+| `api.memebeams.dev` | Battleship API and bounty sync | This service |
+| `admin.memebeams.dev` | Taskman Tactics admin site and API | This service, once `TT_ENABLED` is on |
+| `map.memebeams.dev` | Taskman Tactics map | Static site, once `TT_ENABLED` is on |
 
 The Taskman Tactics code isn't copied here. The `Dockerfile` downloads fixed versions of `tt-admin` and `tt-sherlock`, and `build-map.sh` does the same for `tt-map`. To update one, change its commit there. Only `tt-sherlock` has a license, so get the owner's OK before running the others.
 
@@ -24,11 +34,26 @@ Do this once, with `TT_ENABLED` unset, at a quiet time. The clan bot and API are
 
 To go back, change the runtime to Node again, with build command `npm run build:render` and start command `npm run serve:render`.
 
+## Setting up the addresses
+
+1. On the service, open **Settings > Custom Domains** and add `api.memebeams.dev`.
+2. At your DNS provider, add a CNAME record named `api` that points to `memebeams-dev.onrender.com`. Back in Render, click **Verify**.
+3. In Render, choose **New > Blueprint** and pick this repository. It creates the clan and battleship sites in a project called Clan.
+4. Add DNS records for them, using each site's own `onrender.com` address:
+   - `memebeams.dev` itself: an ANAME or ALIAS record to the `clan-site` address, or else an A record to `216.24.57.1`. On Cloudflare, use a CNAME.
+   - `www`: a CNAME to the `clan-site` address.
+   - `battleship`: a CNAME to the `clan-battleship` address.
+5. Remove any other A, AAAA or CNAME records on those same names. Leave MX and TXT records alone.
+6. Verify each domain in Render, then move the existing service into the Clan project.
+
+The old `onrender.com` and GitHub Pages addresses keep working.
+
 ## Turning on Taskman Tactics
 
 Set these on the service, then deploy:
 
 - `TT_ENABLED=true`
+- `ADMIN_URL=https://admin.memebeams.dev`, after adding that domain to the service the same way as `api`
 - `FIRST_ADMIN_EMAIL` and `FIRST_ADMIN_PASSWORD` (12 or more characters). They are only used while there are no admins, so remove the password after signing in.
 
 Load the sample game data from the Shell:
@@ -46,7 +71,7 @@ That covers 17 of the map's 43 territories. Change the slug `kharyll` to `kharyr
 
 Taskman Tactics needs its own Discord bot, separate from the bounty bot, with the Server Members and Message Content intents on.
 
-1. Create the roles, a tech warnings channel, one category per team, and private categories for the regions.
+1. Create the roles, a tech warnings channel, one private category per team, and private categories for the regions.
 2. Enter each region's category ID in the admin site first. Otherwise the bot creates territory channels that everyone can see.
 3. Set these, then deploy:
    - `TT_RUN_BOT=true`, `TT_DISCORD_TOKEN`, `EVENT_STARTS_AT` (UTC, such as `2027-07-01T18:00:00Z`)
@@ -58,12 +83,9 @@ Taskman Tactics needs its own Discord bot, separate from the bounty bot, with th
 
 ## The map
 
-Create a free Render static site from this repository with:
+Uncomment the map in `render.yaml` and push. Render creates the site. Then add a CNAME record named `map` that points to its `onrender.com` address.
 
-- Build command: `bash apps/taskman-tactics/build-map.sh`
-- Publish directory: `map-dist`
-- Environment: `ADMIN_URL=https://memebeams-dev.onrender.com`
-- A rewrite from `/*` to `/index.html`
+The bot's links in Discord go to `https://map.memebeams.dev`, set by `TT_MAP_URL` in the `Dockerfile`.
 
 ## Good to know
 

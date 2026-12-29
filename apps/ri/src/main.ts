@@ -15,7 +15,11 @@ app.use(express.json({ limit: '10mb' }));
 app.use('/assets', express.static(path.join(__dirname, 'assets')));
 
 const corsOptions = {
-  origin: [/localhost:\d+/, /^https:\/\/memebeams\.github\.io\/?.*$/],
+  origin: [
+    /localhost:\d+/,
+    /^https:\/\/memebeams\.github\.io\/?.*$/,
+    'https://battleship.memebeams.dev',
+  ],
 };
 
 app.use(cors(corsOptions));
