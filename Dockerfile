@@ -1,0 +1,59 @@
+# The clan webapp as one server:
+#   apps/ri               bounty bot and battleship API (Node)
+#   apps/taskman-tactics  Taskman Tactics admin site and Discord bot (PHP), off unless TT_ENABLED=true
+ARG TT_ADMIN_REF=3e3aed2b25115f61dc425370e082f1b4a95e41b0
+ARG TT_SHERLOCK_REF=d02eacd5ab2b7075fbb39c211f13a6897994c2ea
+
+FROM node:22-bookworm-slim AS clan
+WORKDIR /app/clan
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY . .
+RUN NX_DAEMON=false NX_NO_CLOUD=true npx nx build ri && npm prune --omit=dev --no-audit --no-fund
+
+FROM ubuntu:26.04 AS base
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      ca-certificates curl nginx-light gettext-base \
+      php8.5-cli php8.5-fpm php8.5-bcmath php8.5-curl php8.5-gd php8.5-intl php8.5-mbstring \
+      php8.5-sqlite3 php8.5-xml php8.5-zip \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+
+FROM base AS tt-source
+ARG TT_ADMIN_REF
+ARG TT_SHERLOCK_REF
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git unzip composer
+RUN set -eu; \
+    for pair in "admin tt-admin $TT_ADMIN_REF" "sherlock tt-sherlock $TT_SHERLOCK_REF"; do \
+      set -- $pair; \
+      git init -q "/app/$1"; \
+      git -C "/app/$1" fetch -q --depth 1 "https://github.com/taskman-tactics/$2" "$3"; \
+      git -C "/app/$1" checkout -q FETCH_HEAD; \
+      rm -rf "/app/$1/.git"; \
+    done
+RUN cd /app/admin && composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+RUN cd /app/sherlock && composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+
+FROM node:23-bookworm-slim AS tt-assets
+COPY --from=tt-source /app/admin /app/admin
+WORKDIR /app/admin
+RUN npm install --no-audit --no-fund && npm run build
+
+FROM base
+COPY --from=clan /usr/local/bin/node /usr/local/bin/node
+COPY --from=clan /app/clan/node_modules /app/clan/node_modules
+COPY --from=clan /app/clan/dist/apps/ri /app/clan/dist/apps/ri
+COPY --from=tt-source /app/admin /app/admin
+COPY --from=tt-source /app/sherlock /app/sherlock
+COPY --from=tt-assets /app/admin/public/build /app/admin/public/build
+COPY apps/taskman-tactics/trustedproxy.php /app/admin/config/trustedproxy.php
+COPY apps/taskman-tactics/sqlite.php apps/taskman-tactics/first-admin.php apps/taskman-tactics/backup.php /app/tools/
+COPY apps/taskman-tactics/nginx*.conf apps/taskman-tactics/php-fpm.conf /etc/clan/
+COPY apps/taskman-tactics/php.ini /etc/php/8.5/cli/conf.d/99-clan.ini
+COPY apps/taskman-tactics/php.ini /etc/php/8.5/fpm/conf.d/99-clan.ini
+COPY apps/taskman-tactics/start.sh /usr/local/bin/start-clan
+RUN chmod +x /usr/local/bin/start-clan \
+    && php /app/tools/sqlite.php /app/admin/config/database.php /app/sherlock/vendor/laracord/framework/config/database.php \
+    && rm -rf /app/admin/public/storage \
+    && ln -s /var/data/taskman/admin-storage/app/public /app/admin/public/storage
+CMD ["start-clan"]

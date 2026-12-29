@@ -46,3 +46,6 @@ Thumbs.db
 
 # Persistence
 /var
+# Taskman Tactics map build
+/map-src
+/map-dist
